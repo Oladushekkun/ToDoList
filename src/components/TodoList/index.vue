@@ -7,51 +7,22 @@
       </p>
     </header>
 
-    <TaskForm :handleAddTask="handleAddTask" :newTask="newTask" />
+    <task-form @add-task="handleAddTask" :newTask="newTask" />
 
-    <section class="task-list__section">
-      <div class="task-list__container-header">
-        <h2 class="task-list__title">Список задач</h2>
-        <p class="task-list__info">
-          <span>{{ tasksCountText }}</span>
-          <span v-if="completedCount > 0" class="task-list__info_completed">
-            · {{ completedCount }} выполнено
-          </span>
-        </p>
-      </div>
-
-      <div class="task-list">
-        <div v-for="task in tasks" :key="task.id" class="task-card">
-          <label class="task-card__label">
-            <input
-              class="task-card__checkbox"
-              type="checkbox"
-              v-model="task.completed"
-            />
-            <div class="task-card__content">
-              <p class="task-card__title">{{ task.name }}</p>
-              <p v-if="task.description" class="task-card__description">
-                {{ task.description }}
-              </p>
-            </div>
-          </label>
-
-          <div :class="getPriorityClass(task.priority)">
-            {{ task.priority }}
-          </div>
-
-          <button class="task-card__button" @click="handleDeleteTask(task.id)">
-            Удалить
-          </button>
-        </div>
-      </div>
-    </section>
+    <task-list
+      :tasks="tasks"
+      :tasksCountText="tasksCountText"
+      :completedCount="completedCount"
+      :getPriorityClass="getPriorityClass"
+      @delete-task="handleDeleteTask"
+    ></task-list>
   </div>
 </template>
 
 <script lang="js" setup>
 import { ref, computed } from "vue";
 import TaskForm from "./TaskForm.vue";
+import TaskList from "./TaskList.vue";
 
 const tasks = ref([]);
 

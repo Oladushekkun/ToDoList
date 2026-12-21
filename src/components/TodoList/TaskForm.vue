@@ -1,9 +1,5 @@
-<script lang="js" setup>
-const props = defineProps(["handleAddTask", "newTask"]);
-</script>
-
 <template>
-  <form class="task-form" @submit.prevent="handleAddTask">
+  <form class="task-form" @submit.prevent="$emit('AddTask')">
     <div class="task-form__fields">
       <div class="task-form__group">
         <label class="task-form__label" for="task-name">Название*</label>
@@ -49,3 +45,8 @@ const props = defineProps(["handleAddTask", "newTask"]);
     </div>
   </form>
 </template>
+
+<script lang="js" setup>
+const props = defineProps(["newTask"]);
+const emit = defineEmits(["AddTask"]);
+</script>
