@@ -1,40 +1,120 @@
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 400;
-  src: url("fonts/inter-400.woff2");
-}
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 600;
-  src: url("fonts/inter-600.woff2");
+<template>
+  <div class="todo-list__container">
+    <header class="todo-listheader">
+      <h1 class="todo-list__header__title">Мои задачи</h1>
+      <p class="todo-list__header__description">
+        Планируйте. Делайте. Отмечайте.
+      </p>
+    </header>
+
+    <TaskForm :handleAddTask="handleAddTask" :newTask="newTask" />
+
+    <section class="task-list__section">
+      <div class="task-list__container-header">
+        <h2 class="task-list__title">Список задач</h2>
+        <p class="task-list__info">
+          <span>{{ tasksCountText }}</span>
+          <span v-if="completedCount > 0" class="task-list__info_completed">
+            · {{ completedCount }} выполнено
+          </span>
+        </p>
+      </div>
+
+      <div class="task-list">
+        <div v-for="task in tasks" :key="task.id" class="task-card">
+          <label class="task-card__label">
+            <input
+              class="task-card__checkbox"
+              type="checkbox"
+              v-model="task.completed"
+            />
+            <div class="task-card__content">
+              <p class="task-card__title">{{ task.name }}</p>
+              <p v-if="task.description" class="task-card__description">
+                {{ task.description }}
+              </p>
+            </div>
+          </label>
+
+          <div :class="getPriorityClass(task.priority)">
+            {{ task.priority }}
+          </div>
+
+          <button class="task-card__button" @click="handleDeleteTask(task.id)">
+            Удалить
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script lang="js" setup>
+import { ref, computed } from "vue";
+import TaskForm from "./TaskForm.vue";
+
+const tasks = ref([]);
+
+const newTask = ref({
+  name: "",
+  description: "",
+  priority: "Низкий",
+});
+
+const completedCount = computed(() => {
+  return tasks.value.filter((t) => t.completed).length;
+});
+
+const tasksCountText = computed(() => {
+  const count = tasks.value.length;
+  const rule = new Intl.PluralRules("ru").select(count);
+  const forms = {
+    one: "задача",
+    few: "задачи",
+    many: "задач",
+    other: "задач",
+  };
+  return `${count} ${forms[rule]}`;
+});
+
+function handleAddTask() {
+  if (newTask.value.name.trim() === "") {
+    alert("Введите название задачи");
+    return;
+  }
+
+  const id =
+    tasks.value.length === 0 ? 1 : tasks.value[tasks.value.length - 1].id + 1;
+
+  tasks.value.push({
+    id,
+    name: newTask.value.name,
+    description: newTask.value.description,
+    priority: newTask.value.priority,
+    completed: false,
+  });
+
+  newTask.value = {
+    name: "",
+    description: "",
+    priority: "Низкий",
+  };
 }
 
-* {
-  font-family: "Inter", sans-serif;
-  box-sizing: border-box;
+function handleDeleteTask(id) {
+  tasks.value = tasks.value.filter((task) => task.id !== id);
 }
 
-body {
-  background-color: #f6f7f9;
-  margin: 0;
+function getPriorityClass(priority) {
+  const base = "task-card__priority";
+  if (priority === "Низкий") return `${base} task-card__priority-low`;
+  if (priority === "Средний") return `${base} task-card__priority-medium`;
+  if (priority === "Высокий") return `${base} task-card__priority-high`;
+  return base;
 }
+</script>
 
-h1 {
-  margin: 0px;
-}
-
-p {
-  margin: 0px;
-}
-
-.container {
-  max-width: 1040px;
-  margin: 0 auto;
-  margin-top: 10px;
-}
-
+<style lang="scss" scoped>
 .header__title {
   font-weight: 400;
   padding-top: 15px;
@@ -90,10 +170,7 @@ p {
   background-position: right 14px center;
 }
 
-.task-form__select:hover {
-  border-color: #5555d2;
-}
-
+.task-form__select:hover,
 .task-form__select:focus {
   outline: none;
   border-color: #5555d2;
@@ -332,9 +409,11 @@ p {
   .task-list__info {
     width: auto;
   }
+
   .task-list__info_completed {
     display: none;
   }
+
   .task-card {
     flex-wrap: wrap;
     gap: 0px;
@@ -365,3 +444,4 @@ p {
     margin-left: auto;
   }
 }
+</style>
