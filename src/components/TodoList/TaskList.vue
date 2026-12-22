@@ -1,26 +1,26 @@
 <template>
   <section class="task-list__section">
-    <div class="task-list__container-header">
+    <div class="task-list__header">
       <h2 class="task-list__title">Список задач</h2>
       <p class="task-list__info">
-        <span>{{ tasksCountText }}</span>
-        <span v-if="completedCount > 0" class="task-list__info_completed">
+        {{ tasksCountText }}
+        <span v-if="completedCount > 0" class="task-list__completed">
           · {{ completedCount }} выполнено
         </span>
       </p>
     </div>
 
     <div class="task-list">
-      <div v-for="task in tasks" :key="task.id" class="task-card">
-        <label class="task-card__label">
+      <div v-for="task in tasks" :key="task.id" class="task-list__card">
+        <label class="task-list__label">
           <input
-            class="task-card__checkbox"
+            class="task-list__checkbox"
             type="checkbox"
             v-model="task.completed"
           />
-          <div class="task-card__content">
-            <p class="task-card__title">{{ task.name }}</p>
-            <p v-if="task.description" class="task-card__description">
+          <div class="task-list__content">
+            <p class="task-list__card-title">{{ task.name }}</p>
+            <p v-if="task.description" class="task-list__description">
               {{ task.description }}
             </p>
           </div>
@@ -30,7 +30,7 @@
           {{ task.priority }}
         </div>
 
-        <button class="task-card__button" @click="$emit('deleteTask', task.id)">
+        <button class="task-list__button" @click="$emit('deleteTask', task.id)">
           Удалить
         </button>
       </div>
@@ -39,14 +39,35 @@
 </template>
 
 <script lang="js" setup>
-const props = defineProps([
-  "tasks",
-  "tasksCountText",
-  "completedCount",
-  "getPriorityClass",
-]);
+import { computed } from "vue";
 
-const emit = defineEmits(["DeleteTask"]);
+const props = defineProps(["tasks"]);
+
+const emit = defineEmits(["deleteTask"]);
+
+const completedCount = computed(() => {
+  return props.tasks.filter((t) => t.completed).length;
+});
+
+const tasksCountText = computed(() => {
+  const count = props.tasks.length;
+  const rule = new Intl.PluralRules("ru").select(count);
+  const forms = {
+    one: "задача",
+    few: "задачи",
+    many: "задач",
+    other: "задач",
+  };
+  return `${count} ${forms[rule]}`;
+});
+
+const getPriorityClass = (priority) => {
+  const base = "task-card__priority";
+  if (priority === "Низкий") return `${base} task-card__priority-low`;
+  if (priority === "Средний") return `${base} task-card__priority-medium`;
+  if (priority === "Высокий") return `${base} task-card__priority-high`;
+  return base;
+};
 </script>
 
 <style lang="scss" scoped>
@@ -54,7 +75,7 @@ const emit = defineEmits(["DeleteTask"]);
   background: transparent;
 }
 
-.task-list__container-header {
+.task-list__header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -81,14 +102,14 @@ const emit = defineEmits(["DeleteTask"]);
   gap: 5px;
 }
 
-.task-card__label {
+.task-list__label {
   display: flex;
   gap: 4px;
   flex-grow: 1;
   align-items: center;
 }
 
-.task-card {
+.task-list__card {
   display: flex;
   gap: 60px;
   align-items: center;
@@ -98,7 +119,7 @@ const emit = defineEmits(["DeleteTask"]);
   background-color: #ffffff;
 }
 
-.task-card__checkbox {
+.task-list__checkbox {
   width: 22px;
   height: 22px;
   margin-left: 8px;
@@ -111,25 +132,25 @@ const emit = defineEmits(["DeleteTask"]);
   cursor: pointer;
 }
 
-.task-card__checkbox:checked {
+.task-list__checkbox:checked {
   background-color: #4265cd;
   border-color: #4265cd;
 }
 
-.task-card__checkbox:checked ~ .task-card__content .task-card__title {
+.task-list__checkbox:checked ~ .task-list__content .task-list__card-title {
   color: #667182;
   text-decoration: line-through;
 }
 
-.task-card:has(.task-card__checkbox:checked) {
+.task-list:has(.task-card__checkbox:checked) {
   background-color: #f9fafb;
 }
 
-.task-card:hover {
+.task-list:hover {
   background-color: rgb(234, 234, 241);
 }
 
-.task-card__content {
+.task-list__content {
   display: flex;
   flex-direction: column;
   font-weight: 400;
@@ -138,13 +159,13 @@ const emit = defineEmits(["DeleteTask"]);
   margin-left: 15px;
 }
 
-.task-card__title {
+.task-list__card-title {
   font-size: 16px;
   cursor: pointer;
   overflow-wrap: anywhere;
 }
 
-.task-card__description {
+.task-list__description {
   font-size: 14px;
   color: #667182;
   font-weight: 400;
@@ -173,7 +194,7 @@ const emit = defineEmits(["DeleteTask"]);
   background-color: #fcf0eb;
 }
 
-.task-card__button {
+.task-list__button {
   background: transparent;
   color: grey;
   border: none;
@@ -183,7 +204,7 @@ const emit = defineEmits(["DeleteTask"]);
   cursor: pointer;
 }
 
-.task-card__button:active {
+.task-list__button:active {
   transform: scale(0.95);
   transition: transform 0.1s;
 }

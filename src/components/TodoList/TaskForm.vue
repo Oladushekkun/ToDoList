@@ -1,5 +1,5 @@
 <template>
-  <form class="task-form" @submit.prevent="$emit('AddTask')">
+  <form class="task-form" @submit.prevent="$emit('addTask')">
     <div class="task-form__fields">
       <div class="task-form__group">
         <label class="task-form__label" for="task-name">Название*</label>
@@ -13,16 +13,16 @@
       </div>
 
       <div class="task-form__group">
-        <label class="task-form__label" for="task-desc">
+        <label class="task-form__label" for="task-description">
           Описание
           <span class="task-form__description-note">· необязательно</span>
         </label>
         <textarea
           class="task-form__textarea"
-          id="task-desc"
+          id="task-description"
           v-model="newTask.description"
           placeholder="Что нужно сделать?"
-        ></textarea>
+        />
       </div>
 
       <div class="task-form__group">
@@ -48,7 +48,7 @@
 
 <script lang="js" setup>
 const props = defineProps(["newTask"]);
-const emit = defineEmits(["AddTask"]);
+const emit = defineEmits(["addTask"]);
 </script>
 
 <style lang="scss" scoped>
