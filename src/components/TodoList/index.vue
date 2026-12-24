@@ -6,7 +6,7 @@
       <p class="todo-list__description">Планируйте. Делайте. Отмечайте.</p>
     </header>
 
-    <task-form @add-task="handleAddTask" :newTask="newTask" />
+    <task-form @add-task="handleAddTask" />
 
     <task-list :tasks="tasks" @delete-task="handleDeleteTask" />
   </div>
@@ -19,63 +19,56 @@ import TaskList from "./TaskList.vue";
 
 const tasks = ref([]);
 
-const newTask = ref({
-  name: "",
-  description: "",
-  priority: "Низкий",
-});
-
-const handleAddTask = () => {
-  if (newTask.value.name.trim() === "") {
-    alert("Введите название задачи");
-    return;
-  }
-
+const handleAddTask = (task) => {
   const id =
     tasks.value.length === 0 ? 1 : tasks.value[tasks.value.length - 1].id + 1;
 
   tasks.value.push({
     id,
-    name: newTask.value.name,
-    description: newTask.value.description,
-    priority: newTask.value.priority,
+    name: task.name,
+    description: task.description,
+    priority: task.priority,
     completed: false,
   });
-
-  newTask.value = {
-    name: "",
-    description: "",
-    priority: "Низкий",
-  };
-}
+};
 
 const handleDeleteTask = (id) => {
   tasks.value = tasks.value.filter((task) => task.id !== id);
-}
+};
 </script>
 
 <style lang="scss" scoped>
-.todo-list__title {
-  font-weight: 400;
-  padding-top: 15px;
-  padding-bottom: 10px;
-}
-
-.todo-list__header {
-  padding-bottom: 26px;
-}
-
-@media (max-width: 768px) {
-  .container {
-    display: flex;
-    flex-direction: column;
-    padding: 24px 16px;
+.todo-list {
+  &__container {
+    max-width: 800px;
     margin: 0 auto;
+    padding: 40 px 20px;
+
+    @media (max-width: 768px) {
+      display: flex;
+      flex-direction: column;
+      padding: 24px 16px;
+      margin: 0 auto;
+    }
   }
 
-  .header__title {
-    padding-top: 0;
-    font-size: 28px;
+  &__header {
+    padding-bottom: 26px;
+
+    @media (max-width: 768px) {
+      padding-bottom: 18px;
+    }
+  }
+
+  &__title {
+    font-weight: 400;
+    padding: 15px;
+    padding-bottom: 10px;
+
+    @media (max-width: 768px) {
+      padding-top: 0;
+      font-size: 28px;
+    }
   }
 }
 </style>
