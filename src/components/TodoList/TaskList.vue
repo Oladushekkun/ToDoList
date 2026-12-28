@@ -81,13 +81,15 @@ const getPriorityClass = (priority: Priority) => {
 
 <style lang="scss" scoped>
 .task-list {
-  width: 1040px;
-
   &__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding-top: 10px;
+
+    @media (max-width: 768px) {
+      padding: 25px 0px 18px 0px;
+    }
   }
 
   &__container {

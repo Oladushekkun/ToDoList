@@ -50,9 +50,8 @@ const handleDeleteTask = (id: number) => {
 <style lang="scss" scoped>
 .todo-list {
   &__container {
-    max-width: 800px;
+    max-width: 1040px;
     margin: 0 auto;
-    margin-bottom: 15px;
     padding: 40px 20px;
 
     @media (max-width: 768px) {
