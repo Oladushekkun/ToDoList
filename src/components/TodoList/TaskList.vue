@@ -62,10 +62,10 @@ const tasksCountText = computed(() => {
 });
 
 const getPriorityClass = (priority) => {
-  const base = "task-card__priority";
-  if (priority === "Низкий") return `${base} task-card__priority-low`;
-  if (priority === "Средний") return `${base} task-card__priority-medium`;
-  if (priority === "Высокий") return `${base} task-card__priority-high`;
+  const base = "task-list__priority";
+  if (priority === "Низкий") return `${base} task-list__priority-low`;
+  if (priority === "Средний") return `${base} task-list__priority-medium`;
+  if (priority === "Высокий") return `${base} task-list__priority-high`;
   return base;
 };
 </script>
@@ -230,9 +230,7 @@ const getPriorityClass = (priority) => {
       margin-left: auto;
     }
   }
-}
 
-.task-card {
   &__priority {
     padding: 6px 8px;
     border-radius: 5px;
