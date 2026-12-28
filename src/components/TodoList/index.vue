@@ -42,13 +42,12 @@ const handleDeleteTask = (id) => {
   &__container {
     max-width: 800px;
     margin: 0 auto;
-    padding: 40 px 20px;
+    padding: 40px 20px;
 
     @media (max-width: 768px) {
       display: flex;
       flex-direction: column;
       padding: 24px 16px;
-      margin: 0 auto;
     }
   }
 
@@ -62,8 +61,6 @@ const handleDeleteTask = (id) => {
 
   &__title {
     font-weight: 400;
-    padding: 15px;
-    padding-bottom: 10px;
 
     @media (max-width: 768px) {
       padding-top: 0;

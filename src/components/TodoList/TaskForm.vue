@@ -128,13 +128,7 @@ const handleSubmit = () => {
     border: 1px solid grey;
     border-radius: 10px;
     font-size: 16px;
-    letter-spacing: 0;
     height: 44px;
-
-    @media (max-width: 768px) {
-      letter-spacing: 0;
-      padding-left: 11px;
-    }
   }
 
   &__textarea {
@@ -142,7 +136,6 @@ const handleSubmit = () => {
     border: 1px solid grey;
     border-radius: 10px;
     font-size: 16px;
-    letter-spacing: 0;
     resize: none;
     align-content: center;
   }
@@ -157,8 +150,6 @@ const handleSubmit = () => {
     appearance: none;
     height: 100%;
     cursor: pointer;
-    background-repeat: no-repeat;
-    background-position: right 14px center;
 
     &:hover,
     &:focus {

@@ -30,7 +30,7 @@
           {{ task.priority }}
         </div>
 
-        <button class="task-list__button" @click="$emit('deleteTask', task.id)">
+        <button class="task-list__button" @click="handleClick(task.id)">
           Удалить
         </button>
       </div>
@@ -44,6 +44,10 @@ import { computed } from "vue";
 const props = defineProps(["tasks"]);
 
 const emit = defineEmits(["deleteTask"]);
+
+const handleClick = (id) => {
+  emit("deleteTask", id);
+};
 
 const completedCount = computed(() => {
   return props.tasks.filter((t) => t.completed).length;
@@ -75,10 +79,6 @@ const getPriorityClass = (priority) => {
   display: flex;
   flex-direction: column;
   gap: 5px;
-
-  &__section {
-    background: transparent;
-  }
 
   &__header {
     display: flex;
@@ -158,7 +158,6 @@ const getPriorityClass = (priority) => {
     height: 22px;
     margin-left: 8px;
     appearance: none;
-    -webkit-appearance: none;
     border: 2px solid #ccc;
     border-radius: 4px;
     background-color: white;
