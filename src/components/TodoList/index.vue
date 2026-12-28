@@ -42,6 +42,7 @@ const handleDeleteTask = (id) => {
   &__container {
     max-width: 800px;
     margin: 0 auto;
+    margin-bottom: 15px;
     padding: 40px 20px;
 
     @media (max-width: 768px) {

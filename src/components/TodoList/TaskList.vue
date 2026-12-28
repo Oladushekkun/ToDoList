@@ -76,17 +76,19 @@ const getPriorityClass = (priority) => {
 
 <style lang="scss" scoped>
 .task-list {
-  &__section {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
+  width: 1040px;
 
   &__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding-top: 10px;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
   }
 
   &__title {
