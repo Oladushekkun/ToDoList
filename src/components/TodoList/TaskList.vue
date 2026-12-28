@@ -1,5 +1,5 @@
 <template>
-  <section class="task-list__section">
+  <section class="task-list">
     <div class="task-list__header">
       <h2 class="task-list__title">Список задач</h2>
       <p class="task-list__info">
