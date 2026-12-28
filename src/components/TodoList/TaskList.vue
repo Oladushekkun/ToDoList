@@ -76,14 +76,6 @@ const getPriorityClass = (priority) => {
   flex-direction: column;
   gap: 5px;
 
-  &:has(.task-card__checkbox:checked) {
-    background-color: #f9fafb;
-  }
-
-  &:hover {
-    background-color: rgb(234, 234, 241);
-  }
-
   &__section {
     background: transparent;
   }
@@ -93,12 +85,6 @@ const getPriorityClass = (priority) => {
     justify-content: space-between;
     align-items: center;
     padding-top: 10px;
-  }
-
-  &__container-header {
-    @media (max-width: 768px) {
-      padding: 25px 0px 18px 0px;
-    }
   }
 
   &__title {
@@ -121,19 +107,12 @@ const getPriorityClass = (priority) => {
     @media (max-width: 768px) {
       width: auto;
     }
-
-    &_completed {
-      @media (max-width: 768px) {
-        display: none;
-      }
-    }
   }
 
-  &__label {
-    display: flex;
-    gap: 4px;
-    flex-grow: 1;
-    align-items: center;
+  &__completed {
+    @media (max-width: 768px) {
+      display: none;
+    }
   }
 
   &__card {
@@ -144,6 +123,34 @@ const getPriorityClass = (priority) => {
     border: 1px solid gainsboro;
     border-radius: 15px;
     background-color: #ffffff;
+
+    &:has(.task-list__checkbox:checked) {
+      background-color: #f9fafb;
+    }
+
+    &:hover {
+      background-color: rgb(234, 234, 241);
+    }
+
+    @media (max-width: 768px) {
+      flex-wrap: wrap;
+      gap: 0px;
+      padding-bottom: 20px;
+      padding-top: 18px;
+      row-gap: 14px;
+    }
+  }
+
+  &__label {
+    display: flex;
+    gap: 4px;
+    flex-grow: 1;
+    align-items: center;
+
+    @media (max-width: 768px) {
+      align-items: start;
+      flex-basis: 100%;
+    }
   }
 
   &__checkbox {
@@ -167,6 +174,10 @@ const getPriorityClass = (priority) => {
         text-decoration: line-through;
       }
     }
+
+    @media (max-width: 768px) {
+      margin: 8px 14px;
+    }
   }
 
   &__content {
@@ -176,6 +187,11 @@ const getPriorityClass = (priority) => {
     font-size: 16px;
     gap: 2px;
     margin-left: 15px;
+
+    @media (max-width: 768px) {
+      margin-left: 0px;
+      gap: 10px;
+    }
   }
 
   &__card-title {
@@ -190,6 +206,10 @@ const getPriorityClass = (priority) => {
     font-weight: 400;
     cursor: pointer;
     overflow-wrap: anywhere;
+
+    @media (max-width: 768px) {
+      font-size: 16px;
+    }
   }
 
   &__button {
@@ -205,50 +225,14 @@ const getPriorityClass = (priority) => {
       transform: scale(0.95);
       transition: transform 0.1s;
     }
-  }
-}
 
-.task-card {
-  @media (max-width: 768px) {
-    flex-wrap: wrap;
-    gap: 0px;
-    padding-bottom: 20px;
-    padding-top: 18px;
-    row-gap: 14px;
-  }
-
-  &__label {
-    @media (max-width: 768px) {
-      align-items: start;
-      flex-basis: 100%;
-    }
-  }
-
-  &__checkbox {
-    @media (max-width: 768px) {
-      margin: 8px 14px;
-    }
-  }
-
-  &__content {
-    @media (max-width: 768px) {
-      margin-left: 0px;
-      gap: 10px;
-    }
-  }
-
-  &__description {
-    @media (max-width: 768px) {
-      font-size: 16px;
-    }
-  }
-
-  &__button {
     @media (max-width: 768px) {
       margin-left: auto;
     }
   }
+}
 
+.task-card {
   &__priority {
     padding: 6px 8px;
     border-radius: 5px;
