@@ -81,8 +81,6 @@ const handleSubmit = () => {
   border: 1px solid gainsboro;
   border-radius: 15px;
   padding: 15px;
-  width: 1040px;
-  margin: 0 auto;   
 
   &__fields {
     display: grid;
