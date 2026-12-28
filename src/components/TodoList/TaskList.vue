@@ -38,14 +38,19 @@
   </section>
 </template>
 
-<script lang="js" setup>
+<script lang="ts" setup>
 import { computed } from "vue";
+import type { Task, Priority } from "./index.vue";
 
-const props = defineProps(["tasks"]);
+const props = defineProps<{
+  tasks: Task[];
+}>();
 
-const emit = defineEmits(["deleteTask"]);
+const emit = defineEmits<{
+  deleteTask: [id: number];
+}>();
 
-const handleClick = (id) => {
+const handleClick = (id: number) => {
   emit("deleteTask", id);
 };
 
@@ -56,7 +61,7 @@ const completedCount = computed(() => {
 const tasksCountText = computed(() => {
   const count = props.tasks.length;
   const rule = new Intl.PluralRules("ru").select(count);
-  const forms = {
+  const forms: Record<string, string> = {
     one: "задача",
     few: "задачи",
     many: "задач",
@@ -65,7 +70,7 @@ const tasksCountText = computed(() => {
   return `${count} ${forms[rule]}`;
 });
 
-const getPriorityClass = (priority) => {
+const getPriorityClass = (priority: Priority) => {
   const base = "task-list__priority";
   if (priority === "Низкий") return `${base} task-list__priority-low`;
   if (priority === "Средний") return `${base} task-list__priority-medium`;

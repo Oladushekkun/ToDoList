@@ -46,12 +46,17 @@
   </form>
 </template>
 
-<script lang="js" setup>
+<script lang="ts" setup>
 import { ref } from "vue";
+import type { Task } from "./index.vue";
 
-const emit = defineEmits(["addTask"]);
+type NewTask = Omit<Task, "id" | "completed">;
 
-const newTask = ref({
+const emit = defineEmits<{
+  addTask: [task: NewTask];
+}>();
+
+const newTask = ref<NewTask>({
   name: "",
   description: "",
   priority: "Низкий",
@@ -82,7 +87,7 @@ const handleSubmit = () => {
   border-radius: 15px;
   padding: 15px;
   width: 1040px;
-  margin: 0 auto;   
+  margin: 0 auto;
 
   &__fields {
     display: grid;

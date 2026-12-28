@@ -12,14 +12,24 @@
   </div>
 </template>
 
-<script lang="js" setup>
+<script lang="ts" setup>
 import { ref } from "vue";
 import TaskForm from "./TaskForm.vue";
 import TaskList from "./TaskList.vue";
 
-const tasks = ref([]);
+export type Priority = "Низкий" | "Средний" | "Высокий";
 
-const handleAddTask = (task) => {
+export interface Task {
+  id: number;
+  name: string;
+  description: string;
+  priority: Priority;
+  completed: boolean;
+}
+
+const tasks = ref<Task[]>([]);
+
+const handleAddTask = (task: Omit<Task, "id" | "completed">) => {
   const id =
     tasks.value.length === 0 ? 1 : tasks.value[tasks.value.length - 1].id + 1;
 
@@ -32,7 +42,7 @@ const handleAddTask = (task) => {
   });
 };
 
-const handleDeleteTask = (id) => {
+const handleDeleteTask = (id: number) => {
   tasks.value = tasks.value.filter((task) => task.id !== id);
 };
 </script>
