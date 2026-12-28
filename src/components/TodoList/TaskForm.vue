@@ -13,7 +13,7 @@
       </div>
 
       <div class="task-form__group">
-        <label class="task-form__label" for="task-description">
+        <label class="task-form__label" for="task-form__description">
           Описание
           <span class="task-form__description-note">· необязательно</span>
         </label>

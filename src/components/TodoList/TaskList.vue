@@ -10,7 +10,7 @@
       </p>
     </div>
 
-    <div class="task-list">
+    <div class="task-list__container">
       <div v-for="task in tasks" :key="task.id" class="task-list__card">
         <label class="task-list__label">
           <input
@@ -76,9 +76,11 @@ const getPriorityClass = (priority) => {
 
 <style lang="scss" scoped>
 .task-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
 
   &__header {
     display: flex;
